@@ -1,3 +1,4 @@
+import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
@@ -10,9 +11,11 @@ import { FounderSection } from './components/FounderSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 
-export default function App() {
+function AppContent() {
+  const { language } = useLanguage();
+
   return (
-    <div className="min-h-screen bg-[#111111] text-white" dir="rtl" style={{ fontFamily: 'Cairo, sans-serif' }}>
+    <div className="min-h-screen bg-[#111111] text-white" dir={language === 'ar' ? 'rtl' : 'ltr'} style={{ fontFamily: language === 'ar' ? 'Cairo, sans-serif' : 'Arial, sans-serif' }}>
       <Navbar />
       <HeroSection />
       <div id="about">
@@ -41,5 +44,13 @@ export default function App() {
       </div>
       <Footer />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <AppContent />
+    </LanguageProvider>
   );
 }

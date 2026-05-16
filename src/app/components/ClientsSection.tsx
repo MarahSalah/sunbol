@@ -1,102 +1,123 @@
+import { useEffect, useRef } from 'react';
+import { useLanguage } from '../context/LanguageContext';
+import { ImageWithFallback } from './ImageWithFallback';
+import Slider from 'react-slick';
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
+
 export function ClientsSection() {
-  const featuredClients = [
-    {
-      name: 'أدنوك',
-      logo: '/src/imports/3bf3696e-d46b-46b8-81cd-6db27caed094.png'
-    },
-    {
-      name: 'شركة الخليج للتأمين',
-      logo: '/src/imports/bf778c5b-056a-4475-a8f7-e26dd9e94bb1.png'
-    }
+  const { language, t } = useLanguage();
+  const sliderRef = useRef<any>(null);
+
+  const featuredClient = {
+    name: 'أدنوك',
+    logo: '/src/imports/8ec4c48a761d0e9e04426878c52b4d12.png'
+  };
+
+  const clientLogos = [
+    '/clients/WhatsApp_Image_2026-05-15_at_3.03.38_AM.jpeg',
+    '/clients/WhatsApp_Image_2026-05-15_at_3.03.38_AM__1_.jpeg',
+    '/clients/WhatsApp_Image_2026-05-15_at_3.03.38_AM__2_.jpeg',
+    '/clients/WhatsApp_Image_2026-05-15_at_3.03.38_AM__3_.jpeg',
+    '/clients/WhatsApp_Image_2026-05-15_at_3.03.38_AM__4_.jpeg',
+    '/clients/WhatsApp_Image_2026-05-15_at_3.03.39_AM__1_.jpeg',
+    '/clients/WhatsApp_Image_2026-05-15_at_3.03.39_AM__2_.jpeg',
+    '/clients/WhatsApp_Image_2026-05-15_at_3.03.39_AM__3_.jpeg',
+    '/clients/WhatsApp_Image_2026-05-15_at_3.03.39_AM__4_.jpeg',
+    '/clients/WhatsApp_Image_2026-05-15_at_3.03.39_AM__5_.jpeg',
+    '/clients/WhatsApp_Image_2026-05-15_at_3.03.39_AM__6_.jpeg',
+    '/clients/WhatsApp_Image_2026-05-15_at_3.03.39_AM.jpeg',
+    '/clients/WhatsApp_Image_2026-05-15_at_3.03.40_AM__1_.jpeg',
+    '/clients/WhatsApp_Image_2026-05-15_at_3.03.40_AM__2_.jpeg',
+    '/clients/WhatsApp_Image_2026-05-15_at_3.03.40_AM__3_.jpeg',
+    '/clients/WhatsApp_Image_2026-05-15_at_3.03.40_AM__4_.jpeg'
   ];
 
-  const clients = [
-    'شركة جنى للتعدين',
-    'شركة رفيق البرغلي وشركاه',
-    'شركة كيبار الصناعية',
-    'شركة العربية لصناعة كربونات الكالسيوم',
-    'شركة سماء الراضي',
-    'شركة النظام الجيد للاستيراد والتصدير',
-    'شركة العبيكان لصناعة الزجاج',
-    'شركة كيمياء ينبع للصناعة',
-    'شركة زمزم الصناعة الزيوت',
-    'شركة البوتاس العربية',
-    'شركة مجموعه التيسير للكيماويات والاسمدة للصناعة',
-    'مصنع ينبع للكيماويات المتخصصة',
-    'شركة جرين فالي للأسمدة',
-    'شركة الصفوة للادوات الصحية',
-    'شركة الشرق الأوسط للتنمية الاقليمية',
-    'مصنع شركة الاقمشة الصناعية غير المنسوجة',
-    'شركة مصنع اكياس الورق الاردنية',
-    'شركة مجمع المناصير الصناعي',
-    'شركة الخليج لمنتجات الكربونات',
-    'شركة انهار المجد للتسويق',
-    'شركة النبتة الخضراء لصناعة الاسمدة والكيماويات',
-    'شركة درة التنمية المتقدمة',
-    'شركة ديل الصناعية',
-    'شركة الريادية العصرية للاستيراد والتصدير',
-    'شركة الكربونات السعودية',
-    'شركة كالسيوم لاستشارات المصانع',
-    'شركة منتجات صناعة الاسمنت',
-    'شركة تواصل للتوزيع والتوريد',
-    'شركة اسمنت العربية',
-    'وزارة الطاقة والثروة المعدنية',
-    'مؤسسة عامر محمد الدوسري للنقليات',
-    'شركة حسين عطيه واولاده',
-    'شركة ريادة للتوريدات الصناعية',
-    'الشركة التطبيقية للصناعات البلاستيكية',
-    'شركة ارجاز',
-    'شركة وتد الخليجية',
-    'مؤسسة كاد الكيمياء للتجارة',
-    'المصنع الوطني لانتاج العبوات الزجاجية',
-    'الشركة الوطنية للكربونات',
-    'شركة الحرمين للهياكل المعدنية',
-    'شركة الفيحاء للمواد الهندسية',
-    'شركة ارض الثمار لتجارة المستلزمات الزراعية والاسمدة',
-    'شركة بنك الالوان',
-    'شركة فالنسيا للصناعات الغذائية',
-    'شركة أسد الحديد',
-    'شركة خط الحلويات للاستيراد والتصدير'
-  ];
+  const settings = {
+    dots: false,
+    infinite: true,
+    speed: 8000,
+    slidesToShow: 5,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 0,
+    cssEase: 'linear',
+    pauseOnHover: true,
+    arrows: false,
+    responsive: [
+      {
+        breakpoint: 1024,
+        settings: {
+          slidesToShow: 3,
+        }
+      },
+      {
+        breakpoint: 768,
+        settings: {
+          slidesToShow: 2,
+        }
+      },
+      {
+        breakpoint: 480,
+        settings: {
+          slidesToShow: 2.2,
+        }
+      }
+    ]
+  };
 
   return (
-    <section className="py-20 px-6 bg-black/90">
+    <section className="py-20 px-6 bg-black/90 overflow-hidden">
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-4xl md:text-5xl mb-4 text-center" style={{ fontFamily: 'Cairo, sans-serif', fontWeight: 800 }}>
-          أبرز عملاؤنا
+        <h2 className="text-4xl md:text-5xl mb-4 text-center" style={{ fontFamily: language === 'ar' ? 'Cairo, sans-serif' : 'Arial, sans-serif', fontWeight: 800 }}>
+          {t('clientsTitle')}
         </h2>
-        <p className="text-xl text-white/70 text-center mb-16 max-w-3xl mx-auto" style={{ fontFamily: 'Cairo, sans-serif' }}>
-          نفخر بثقة شركائنا وعملائنا في مختلف القطاعات الصناعية واللوجستية
+        <p className="text-xl text-white/70 text-center mb-16 max-w-3xl mx-auto" style={{ fontFamily: language === 'ar' ? 'Cairo, sans-serif' : 'Arial, sans-serif' }}>
+          {t('clientsSubtitle')}
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-          {featuredClients.map((client, index) => (
-            <div
-              key={index}
-              className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-sm border border-white/20 rounded-2xl p-10 flex items-center justify-center hover:bg-white/15 transition-all duration-300 hover:border-[#E10600]/50 hover:scale-105"
-            >
-              <img
-                src={client.logo}
-                alt={client.name}
-                className="w-full h-auto max-h-24 object-contain"
-                style={{ mixBlendMode: 'lighten' }}
-              />
-            </div>
-          ))}
+        {/* Featured Client - ADNOC */}
+        <div className="flex justify-center mb-16">
+          <div className="bg-white rounded-2xl p-10 flex items-center justify-center hover:scale-105 transition-all duration-300 max-w-md w-full shadow-lg border-4 border-[#E10600]">
+            <img
+              src={featuredClient.logo}
+              alt={featuredClient.name}
+              className="w-full h-auto max-h-24 object-contain"
+            />
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {clients.map((client, index) => (
-            <div
-              key={index}
-              className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 text-center hover:bg-white/10 transition-all duration-300 hover:border-[#E10600]/30"
-            >
-              <p className="text-lg text-white/90" style={{ fontFamily: 'Cairo, sans-serif', fontWeight: 500 }}>
-                {client}
-              </p>
-            </div>
-          ))}
-        </div>
+        {/* Carousel for Client Logos */}
+        {clientLogos.length > 0 && (
+          <div className="relative">
+            <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-black/90 to-transparent z-10"></div>
+            <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-black/90 to-transparent z-10"></div>
+
+            <Slider ref={sliderRef} {...settings}>
+              {clientLogos.map((logo, index) => (
+                <div key={index} className="px-3 md:px-6">
+                  <div className="bg-white rounded-lg p-3 h-20 w-full max-w-[80px] mx-auto flex items-center justify-center hover:scale-105 transition-all duration-300">
+                    <img
+                      src={logo}
+                      alt={`Client ${index + 1}`}
+                      className="max-h-12 max-w-12 object-contain"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+              ))}
+            </Slider>
+          </div>
+        )}
+
+        {/* Message when no logos yet */}
+        {clientLogos.length === 0 && (
+          <div className="text-center py-12">
+            <p className="text-white/50 text-lg" style={{ fontFamily: language === 'ar' ? 'Cairo, sans-serif' : 'Arial, sans-serif' }}>
+              {language === 'ar' ? 'سيتم إضافة شعارات العملاء قريباً...' : 'Client logos will be added soon...'}
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );

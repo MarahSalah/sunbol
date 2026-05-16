@@ -1,41 +1,46 @@
 import { Shield, Lock, Eye, TrendingUp, Clock, Users, MapPin } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export function FeaturesSection() {
+  const { language, t } = useLanguage();
+
   const features = [
     {
       icon: Shield,
-      title: 'تأمين شامل على جميع الطرق',
-      description: 'كل بضائعنا تخضع لتأمين شامل على جميع الطرق لجميع الشركات'
+      title: t('comprehensiveInsurance'),
+      description: t('comprehensiveInsuranceDesc'),
+      hasLogo: true,
+      logo: '/src/imports/GIG.png'
     },
     {
       icon: Lock,
-      title: 'من الباب إلى الباب',
-      description: 'البضائع مأمنة من الباب الى الباب'
+      title: t('doorToDoor'),
+      description: t('doorToDoorDesc')
     },
     {
       icon: Eye,
-      title: 'الشفافية بالتعامل',
-      description: 'نوفر لعملائنا متابعة واضحة لشحناتهم وتفاصيل دقيقة عن جميع مراحل النقل'
+      title: t('transparency'),
+      description: t('transparencyDesc')
     },
     {
       icon: TrendingUp,
-      title: 'تقييم الأداء',
-      description: 'نقيّم أداءنا بشكل مستمر لتحسين جودة الخدمة وتطوير معايير العمل'
+      title: t('performanceEvaluation'),
+      description: t('performanceEvaluationDesc')
     },
     {
       icon: Clock,
-      title: 'دقة المواعيد',
-      description: 'نلتزم بجداول التسليم المحددة ونضمن وصول البضائع في الوقت المتفق عليه'
+      title: t('punctuality'),
+      description: t('punctualityDesc')
     },
     {
       icon: Users,
-      title: 'العلاقات العامة',
-      description: 'نبني شراكات طويلة الأمد مع عملائنا قائمة على الثقة والاحترام المتبادل'
+      title: t('publicRelations'),
+      description: t('publicRelationsDesc')
     },
     {
       icon: MapPin,
-      title: 'التوسع والانتشار',
-      description: 'نمتلك شبكة واسعة من الخدمات اللوجستية تغطي أهم الأسواق الإقليمية'
+      title: t('expansion'),
+      description: t('expansionDesc')
     }
   ];
 
@@ -48,8 +53,8 @@ export function FeaturesSection() {
 
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="text-center mb-20">
-          <h2 className="text-5xl md:text-6xl mb-6 text-white relative inline-block" style={{ fontFamily: 'Cairo, sans-serif', fontWeight: 900 }}>
-            مميزاتنا
+          <h2 className="text-5xl md:text-6xl mb-6 text-white relative inline-block" style={{ fontFamily: language === 'ar' ? 'Cairo, sans-serif' : 'Arial, sans-serif', fontWeight: 900 }}>
+            {t('featuresTitle')}
             <div className="absolute -bottom-3 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#E10600] to-transparent"></div>
           </h2>
         </div>
@@ -73,12 +78,26 @@ export function FeaturesSection() {
                   </div>
 
                   <div className="flex-1">
-                    <h3 className="text-2xl md:text-3xl mb-3 text-white group-hover:text-[#E10600] transition-colors" style={{ fontFamily: 'Cairo, sans-serif', fontWeight: 800 }}>
+                    <h3 className="text-2xl md:text-3xl mb-3 text-white group-hover:text-[#E10600] transition-colors" style={{ fontFamily: language === 'ar' ? 'Cairo, sans-serif' : 'Arial, sans-serif', fontWeight: 800 }}>
                       {feature.title}
                     </h3>
-                    <p className="text-lg md:text-xl text-white/80 leading-relaxed" style={{ fontFamily: 'Cairo, sans-serif', fontWeight: 400 }}>
+                    <p className="text-lg md:text-xl text-white/80 leading-relaxed mb-4" style={{ fontFamily: language === 'ar' ? 'Cairo, sans-serif' : 'Arial, sans-serif', fontWeight: 400 }}>
                       {feature.description}
                     </p>
+                    {feature.hasLogo && feature.logo && (
+                      <div className="mt-4 pt-4 border-t border-white/10">
+                        <p className="text-lg text-white/80 mb-3" style={{ fontFamily: language === 'ar' ? 'Cairo, sans-serif' : 'Arial, sans-serif', fontWeight: 600 }}>
+                          {t('withGIG')}
+                        </p>
+                        <div className="bg-white rounded-xl p-4 inline-block shadow-lg">
+                          <img
+                            src={feature.logo}
+                            alt="GIG"
+                            className="h-16 w-auto object-contain"
+                          />
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
 

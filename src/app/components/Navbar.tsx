@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Languages } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
+  const { language, toggleLanguage, t } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -19,15 +21,15 @@ export function Navbar() {
   }, []);
 
   const menuItems = [
-    { name: 'الرئيسية', id: 'hero' },
-    { name: 'من نحن', id: 'about' },
-    { name: 'الخدمات', id: 'services' },
-    { name: 'مميزاتنا', id: 'features' },
-    { name: 'الدول', id: 'countries' },
-    { name: 'عملاؤنا', id: 'clients' },
-    { name: 'المعرض', id: 'gallery' },
-    { name: 'المؤسس', id: 'founder' },
-    { name: 'تواصل معنا', id: 'contact' }
+    { name: t('home'), id: 'hero' },
+    { name: t('about'), id: 'about' },
+    { name: t('services'), id: 'services' },
+    { name: t('features'), id: 'features' },
+    { name: t('countries'), id: 'countries' },
+    { name: t('clients'), id: 'clients' },
+    { name: t('gallery'), id: 'gallery' },
+    { name: t('founder'), id: 'founder' },
+    { name: t('contact'), id: 'contact' }
   ];
 
   const scrollToSection = (id: string) => {
@@ -91,18 +93,27 @@ export function Navbar() {
               alt="مجموعة شركات رائد أبو سنبل"
               className="h-16 w-auto object-contain mx-auto mb-4"
             />
-            <p className="text-[#E10600] text-lg" style={{ fontFamily: 'Cairo, sans-serif', fontWeight: 600 }}>
-              فاهمين طريقك وطريقتك
+            <p className="text-[#E10600] text-lg" style={{ fontFamily: language === 'ar' ? 'Cairo, sans-serif' : 'Arial, sans-serif', fontWeight: 600 }}>
+              {t('slogan')}
             </p>
           </div>
+
+          <button
+            onClick={toggleLanguage}
+            className="w-full flex items-center justify-center gap-3 px-6 py-4 text-xl text-white bg-[#E10600]/20 hover:bg-[#E10600]/30 rounded-xl transition-all duration-300 border border-[#E10600]/30 mb-4"
+            style={{ fontFamily: language === 'ar' ? 'Cairo, sans-serif' : 'Arial, sans-serif', fontWeight: 600 }}
+          >
+            <Languages className="w-6 h-6" />
+            {language === 'ar' ? 'English' : 'العربية'}
+          </button>
 
           <div className="space-y-2">
             {menuItems.map((item, index) => (
               <button
                 key={index}
                 onClick={() => scrollToSection(item.id)}
-                className="w-full text-right px-6 py-4 text-xl text-white hover:bg-[#E10600]/20 hover:text-[#E10600] rounded-xl transition-all duration-300 border border-transparent hover:border-[#E10600]/30"
-                style={{ fontFamily: 'Cairo, sans-serif', fontWeight: 600 }}
+                className={`w-full ${language === 'ar' ? 'text-right' : 'text-left'} px-6 py-4 text-xl text-white hover:bg-[#E10600]/20 hover:text-[#E10600] rounded-xl transition-all duration-300 border border-transparent hover:border-[#E10600]/30`}
+                style={{ fontFamily: language === 'ar' ? 'Cairo, sans-serif' : 'Arial, sans-serif', fontWeight: 600 }}
               >
                 {item.name}
               </button>
