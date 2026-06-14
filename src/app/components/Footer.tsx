@@ -9,7 +9,7 @@ export function Footer() {
         <div className="text-center mb-8">
           <div className="mx-auto mb-4 flex items-center justify-center">
             <img
-              src="/src/imports/Screenshot_2026-05-13_194528.png"
+             src="/other/logo.png"
               alt={t('companyName')}
               className="h-20 w-auto object-contain"
             />

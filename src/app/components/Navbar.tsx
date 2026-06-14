@@ -53,7 +53,7 @@ export function Navbar() {
           <div className="flex items-center justify-between">
             <div className="flex items-center">
               <img
-                src="/src/imports/Screenshot_2026-05-13_194528.png"
+               src="/other/logo.png"
                 alt="مجموعة شركات رائد أبو سنبل"
                 className="h-12 w-auto object-contain cursor-pointer"
                 onClick={() => scrollToSection('hero')}
@@ -89,7 +89,7 @@ export function Navbar() {
         <div className="p-8">
           <div className="mb-8 text-center">
             <img
-              src="/src/imports/Screenshot_2026-05-13_194528.png"
+              src="/other/logo.png"
               alt="مجموعة شركات رائد أبو سنبل"
               className="h-16 w-auto object-contain mx-auto mb-4"
             />

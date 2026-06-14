@@ -10,7 +10,7 @@ export function FeaturesSection() {
       title: t('comprehensiveInsurance'),
       description: t('comprehensiveInsuranceDesc'),
       hasLogo: true,
-      logo: '/src/imports/GIG.png'
+      logo: '/other/GIG.png'
     },
     {
       icon: Lock,
@@ -53,7 +53,13 @@ export function FeaturesSection() {
 
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="text-center mb-20">
-          <h2 className="text-5xl md:text-6xl mb-6 text-white relative inline-block" style={{ fontFamily: language === 'ar' ? 'Cairo, sans-serif' : 'Arial, sans-serif', fontWeight: 900 }}>
+          <h2
+            className="text-5xl md:text-6xl mb-6 text-white relative inline-block"
+            style={{
+              fontFamily: language === 'ar' ? 'Cairo, sans-serif' : 'Arial, sans-serif',
+              fontWeight: 900
+            }}
+          >
             {t('featuresTitle')}
             <div className="absolute -bottom-3 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#E10600] to-transparent"></div>
           </h2>
@@ -61,16 +67,16 @@ export function FeaturesSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {features.map((feature, index) => (
-            <div
-              key={index}
-              className="group relative"
-            >
+            <div key={index} className="group relative">
+
               <div className="absolute inset-0 bg-gradient-to-br from-[#E10600]/10 to-transparent rounded-3xl blur-xl group-hover:blur-2xl transition-all duration-500"></div>
 
               <div className="relative bg-gradient-to-br from-[#1a1a1a] to-[#0f0f0f] border-2 border-[#E10600]/30 rounded-3xl p-8 hover:border-[#E10600] transition-all duration-300 overflow-hidden">
+
                 <div className="absolute top-0 right-0 w-40 h-40 bg-[#E10600]/5 rounded-full blur-2xl"></div>
 
                 <div className="relative flex items-start gap-6">
+
                   <div className="flex-shrink-0">
                     <div className="w-20 h-20 bg-gradient-to-br from-[#E10600] to-[#c00500] rounded-2xl flex items-center justify-center shadow-lg shadow-[#E10600]/50 group-hover:scale-110 group-hover:rotate-12 transition-all duration-300">
                       <feature.icon className="w-10 h-10 text-white" strokeWidth={2.5} />
@@ -78,17 +84,38 @@ export function FeaturesSection() {
                   </div>
 
                   <div className="flex-1">
-                    <h3 className="text-2xl md:text-3xl mb-3 text-white group-hover:text-[#E10600] transition-colors" style={{ fontFamily: language === 'ar' ? 'Cairo, sans-serif' : 'Arial, sans-serif', fontWeight: 800 }}>
+                    <h3
+                      className="text-2xl md:text-3xl mb-3 text-white group-hover:text-[#E10600] transition-colors"
+                      style={{
+                        fontFamily: language === 'ar' ? 'Cairo, sans-serif' : 'Arial, sans-serif',
+                        fontWeight: 800
+                      }}
+                    >
                       {feature.title}
                     </h3>
-                    <p className="text-lg md:text-xl text-white/80 leading-relaxed mb-4" style={{ fontFamily: language === 'ar' ? 'Cairo, sans-serif' : 'Arial, sans-serif', fontWeight: 400 }}>
+
+                    <p
+                      className="text-lg md:text-xl text-white/80 leading-relaxed mb-4"
+                      style={{
+                        fontFamily: language === 'ar' ? 'Cairo, sans-serif' : 'Arial, sans-serif',
+                        fontWeight: 400
+                      }}
+                    >
                       {feature.description}
                     </p>
+
                     {feature.hasLogo && feature.logo && (
                       <div className="mt-4 pt-4 border-t border-white/10">
-                        <p className="text-lg text-white/80 mb-3" style={{ fontFamily: language === 'ar' ? 'Cairo, sans-serif' : 'Arial, sans-serif', fontWeight: 600 }}>
+                        <p
+                          className="text-lg text-white/80 mb-3"
+                          style={{
+                            fontFamily: language === 'ar' ? 'Cairo, sans-serif' : 'Arial, sans-serif',
+                            fontWeight: 600
+                          }}
+                        >
                           {t('withGIG')}
                         </p>
+
                         <div className="bg-white rounded-xl p-4 inline-block shadow-lg">
                           <img
                             src={feature.logo}
@@ -98,6 +125,7 @@ export function FeaturesSection() {
                         </div>
                       </div>
                     )}
+
                   </div>
                 </div>
 
