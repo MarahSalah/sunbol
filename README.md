@@ -1,7 +1,6 @@
 
   # Arabic Logistics Landing Page
 
-  This is a code bundle for Arabic Logistics Landing Page. The original project is available at https://www.figma.com/design/iaeshRQNJMPxo7CNz8BaDC/Arabic-Logistics-Landing-Page.
 
   ## Running the code
 
